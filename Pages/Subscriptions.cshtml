@@ -1,0 +1,323 @@
+@page
+@model PSSMS.Pages.SubscriptionsModel
+@{
+    ViewData["Title"] = "Subscriptions";
+    var branding = Model.Branding;
+}
+
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a2e;
+    }
+
+    .stat-card.active .stat-value { color: #059669; }
+    .stat-card.suspended .stat-value { color: #d97706; }
+    .stat-card.cancelled .stat-value { color: #dc2626; }
+
+    .filters {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .search-box {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .search-box input:focus {
+        outline: none;
+        border-color: @branding.PrimaryColor;
+        box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 10px 20px;
+        border: 1px solid #d1d5db;
+        background: white;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+    }
+
+    .filter-btn.active {
+        background: @branding.PrimaryColor;
+        color: white;
+        border-color: @branding.PrimaryColor;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+        overflow: hidden;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table th {
+        background: #f9fafb;
+        padding: 14px 20px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .table td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 14px;
+        color: #1a1a2e;
+    }
+
+    .table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table tr:hover {
+        background: #f9fafb;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-badge.active {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .status-badge.suspended {
+        background: #fffbeb;
+        color: #d97706;
+    }
+
+    .status-badge.cancelled {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .email-cell {
+        max-width: 250px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .subscription-id {
+        font-family: monospace;
+        font-size: 12px;
+        color: #6b7280;
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .date-cell {
+        color: #6b7280;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6b7280;
+    }
+
+    .empty-state svg {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+
+    .empty-state h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    .page-header {
+        margin-bottom: 32px;
+    }
+
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+        color: #6b7280;
+        font-size: 16px;
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">Subscriptions</h1>
+    <p class="page-subtitle">Manage your Azure Marketplace subscriptions</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Subscriptions</div>
+        <div class="stat-value">@Model.TotalCount</div>
+    </div>
+    <div class="stat-card active">
+        <div class="stat-label">Active</div>
+        <div class="stat-value">@Model.ActiveCount</div>
+    </div>
+    <div class="stat-card suspended">
+        <div class="stat-label">Suspended</div>
+        <div class="stat-value">@Model.SuspendedCount</div>
+    </div>
+    <div class="stat-card cancelled">
+        <div class="stat-label">Cancelled</div>
+        <div class="stat-value">@Model.CancelledCount</div>
+    </div>
+</div>
+
+<form method="get" class="filters">
+    <div class="search-box">
+        <input type="text" name="search" value="@Model.SearchTerm" placeholder="Search by email, subscription ID, or plan..." />
+    </div>
+    <div class="filter-buttons">
+        <a href="/Subscriptions" class="filter-btn @(string.IsNullOrEmpty(Model.StatusFilter) ? "active" : "")">All</a>
+        <a href="/Subscriptions?status=Active" class="filter-btn @(Model.StatusFilter == "Active" ? "active" : "")">Active</a>
+        <a href="/Subscriptions?status=Suspended" class="filter-btn @(Model.StatusFilter == "Suspended" ? "active" : "")">Suspended</a>
+        <a href="/Subscriptions?status=Cancelled" class="filter-btn @(Model.StatusFilter == "Cancelled" ? "active" : "")">Cancelled</a>
+    </div>
+</form>
+
+<div class="table-container">
+    @if (Model.Subscriptions.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Plan</th>
+                    <th>Status</th>
+                    <th>Subscription ID</th>
+                    <th>Activated</th>
+                    <th>Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sub in Model.Subscriptions)
+                {
+                    <tr>
+                        <td class="email-cell" title="@sub.UserEmail">@sub.UserEmail</td>
+                        <td>@sub.PlanName</td>
+                        <td>
+                            <span class="status-badge @sub.Status.ToLower()">
+                                <span class="status-dot"></span>
+                                @sub.Status
+                            </span>
+                        </td>
+                        <td>
+                            <span class="subscription-id" title="@sub.SubscriptionId">@sub.SubscriptionId</span>
+                        </td>
+                        <td class="date-cell">
+                            @sub.ActivatedAt.ToString("MMM dd, yyyy")
+                        </td>
+                        <td class="date-cell">
+                            @sub.UpdatedAt.ToString("MMM dd, yyyy")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <h3>No subscriptions found</h3>
+            <p>
+                @if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.StatusFilter))
+                {
+                    <span>Try adjusting your search or filter criteria.</span>
+                }
+                else
+                {
+                    <span>Subscriptions will appear here when customers activate from Azure Marketplace.</span>
+                }
+            </p>
+        </div>
+    }
+</div>

@@ -1,0 +1,352 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var branding = Model.Branding;
+}
+
+<style>
+    .dashboard-header {
+        margin-bottom: 32px;
+    }
+
+    .dashboard-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-subtitle {
+        color: #6b7280;
+        font-size: 16px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .stat-icon.blue {
+        background: #eff6ff;
+        color: @branding.PrimaryColor;
+    }
+
+    .stat-icon.green {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .stat-icon.purple {
+        background: #f5f3ff;
+        color: #7c3aed;
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 4px;
+        font-weight: 500;
+    }
+
+    .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a2e;
+        line-height: 1;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1a1a2e;
+    }
+
+    .section-link {
+        color: @branding.PrimaryColor;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .section-link:hover {
+        text-decoration: underline;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+        overflow: hidden;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table th {
+        background: #f9fafb;
+        padding: 12px 20px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .table td {
+        padding: 14px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 14px;
+        color: #1a1a2e;
+    }
+
+    .table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-badge.active { background: #ecfdf5; color: #059669; }
+    .status-badge.suspended { background: #fffbeb; color: #d97706; }
+    .status-badge.cancelled { background: #fef2f2; color: #dc2626; }
+
+    .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 48px 20px;
+        color: #6b7280;
+    }
+
+    .quick-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .quick-link {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.2s;
+    }
+
+    .quick-link:hover {
+        border-color: @branding.PrimaryColor;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .quick-link-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b7280;
+    }
+
+    .quick-link:hover .quick-link-icon {
+        background: @branding.PrimaryColor;
+        color: white;
+    }
+
+    .quick-link-content h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 4px;
+    }
+
+    .quick-link-content p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+</style>
+
+<div class="dashboard-header">
+    <h1 class="dashboard-title">Dashboard</h1>
+    <p class="dashboard-subtitle">Azure Marketplace subscription management for @branding.AppName</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Total Subscriptions</div>
+            <div class="stat-value">@Model.TotalSubscriptions</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Active Subscriptions</div>
+            <div class="stat-value">@Model.ActiveSubscriptions</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">This Month</div>
+            <div class="stat-value">@Model.ThisMonthActivations</div>
+        </div>
+    </div>
+</div>
+
+<div class="section-header">
+    <h2 class="section-title">Recent Subscriptions</h2>
+    <a href="/Subscriptions" class="section-link">View all →</a>
+</div>
+
+<div class="card">
+    @if (Model.RecentSubscriptions.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Plan</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sub in Model.RecentSubscriptions)
+                {
+                    <tr>
+                        <td>@sub.UserEmail</td>
+                        <td>@sub.PlanName</td>
+                        <td>
+                            <span class="status-badge @sub.Status.ToLower()">
+                                <span class="status-dot"></span>
+                                @sub.Status
+                            </span>
+                        </td>
+                        <td>@sub.ActivatedAt.ToString("MMM dd, yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>No subscriptions yet. They will appear here when customers activate from Azure Marketplace.</p>
+        </div>
+    }
+</div>
+
+<div class="quick-links">
+    <a href="/Subscriptions" class="quick-link">
+        <div class="quick-link-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+        </div>
+        <div class="quick-link-content">
+            <h3>Manage Subscriptions</h3>
+            <p>View and filter all subscriptions</p>
+        </div>
+    </a>
+
+    <a href="https://partner.microsoft.com/dashboard/commercial-marketplace" target="_blank" class="quick-link">
+        <div class="quick-link-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+        </div>
+        <div class="quick-link-content">
+            <h3>Partner Center</h3>
+            <p>Manage your Azure Marketplace offer</p>
+        </div>
+    </a>
+
+    <a href="mailto:@branding.SupportEmail" class="quick-link">
+        <div class="quick-link-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+        </div>
+        <div class="quick-link-content">
+            <h3>Support</h3>
+            <p>@branding.SupportEmail</p>
+        </div>
+    </a>
+</div>

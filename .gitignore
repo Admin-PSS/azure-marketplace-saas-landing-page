@@ -1,0 +1,48 @@
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+
+# User secrets (never commit)
+secrets.json
+
+# IDE
+.vs/
+.vscode/
+*.swp
+.idea/
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+
+# NuGet
+*.nupkg
+.nuget/
+packages/
+
+# Local settings
+appsettings.Development.json
+appsettings.Local.json
+launchSettings.json
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Publish output
+publish/
